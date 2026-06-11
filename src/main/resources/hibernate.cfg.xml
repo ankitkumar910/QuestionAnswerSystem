@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+        <!-- Database connection settings -->
+        <property name="connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="connection.url">jdbc:mysql://localhost:3306/questiondb</property>
+        <property name="connection.username">root</property>
+        <property name="connection.password">ankit@123</property>
+
+        <!-- JDBC connection pool (optional but recommended) -->
+        <property name="connection.pool_size">1</property>
+
+        <!-- SQL dialect -->
+<!--        <property name="dialect">org.hibernate.dialect.MySQLDialect</property>-->
+
+        <!-- Enable Hibernate's automatic session management -->
+        <property name="current_session_context_class">thread</property>
+
+        <!-- Disable the second-level cache -->
+        <property name="cache.provider_class">org.hibernate.cache.internal.NoCacheProvider</property>
+
+        <!-- Echo all executed SQL to stdout -->
+        <property name="show_sql">false</property>
+
+        <!-- Format SQL output -->
+        <property name="format_sql">false</property>
+
+        <!-- Drop and re-create the database schema on startup (use 'update' or 'validate' in production) -->
+        <property name="hbm2ddl.auto">update</property>
+
+        <!-- Mapping resources or annotated classes -->
+        <!-- Option 1: Map specific XML mapping files -->
+        <!-- <mapping resource="com/example/YourEntity.hbm.xml" /> -->
+
+        <!-- Option 2: Scan packages for annotated classes (Hibernate 5.2+ usually requires explicit listing or programmatic config,
+             but some setups support scanning if configured via properties or annotations) -->
+        <!-- For modern Hibernate, <mapping> tags are often replaced by scanning packages via properties: -->
+        <!-- <property name="hibernate.archive.autodetection">class</property> -->
+
+        <!-- Explicitly mapping annotated classes (most common for cfg.xml usage) -->
+        <!-- <mapping class="com.example.YourEntity" /> -->
+        <mapping class="org.projects.entity.Question"/>
+        <mapping class="org.projects.entity.Answer"/>
+
+    </session-factory>
+</hibernate-configuration>
